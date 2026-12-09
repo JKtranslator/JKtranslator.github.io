@@ -1,6 +1,153 @@
 ---
 import Base from '../layouts/Base.astro';
-import Card from '../components/Card.astro';
+import Shot from '../components/Shot.astro';
 import projects from '../data/projects.json';
+const featured = projects.filter((p) => p.featured);
+const apps = projects.filter((p) => p.kind === 'application');
+const contributions = projects.filter((p) => p.kind !== 'application');
+const pad = (n: number) => String(n).padStart(2, '0');
 ---
-<Base><section class="hero shell"><div class="hero-copy"><p class="eyebrow"><span class="dot"></span> BLOCKCHAIN · FINANCE · OPERATIONS</p><h1>Clarity for<br/><em>complex</em> decisions.</h1><p class="hero-intro">I'm Thiago Freitas. I develop analytical tools and operational systems that make digital asset activity transparent, measurable and actionable.</p><div class="actions"><a class="button primary" href="/projects/">Explore selected work</a><a class="button secondary" href="/about/">More about me</a></div></div><div class="hero-panel" aria-label="Areas of focus"><div class="panel-head"><span>ANALYTICAL FOCUS</span><span>●</span></div><div class="panel-title">From on-chain data<br/>to informed action.</div><div class="focus-row"><span>01</span><strong>Understand the transaction</strong><small>Decode &amp; interpret</small></div><div class="focus-row"><span>02</span><strong>Map the exposure</strong><small>Track &amp; validate</small></div><div class="focus-row"><span>03</span><strong>Support the decision</strong><small>Model &amp; communicate</small></div><div class="panel-bottom">RESEARCH <span> / </span> RISK <span> / </span> OPERATIONS</div></div></section><section class="intro-band"><div class="shell band-grid"><p class="eyebrow">A PRACTICAL PERSPECTIVE</p><p>Connecting blockchain data, financial risk and operational context to help people make better-informed decisions.</p></div></section><section class="shell section"><div class="section-heading"><div><p class="eyebrow">SELECTED WORK</p><h2>Built for real<br/><em>operational questions.</em></h2></div><a class="text-link" href="/projects/">View all projects ↗</a></div><div class="cards">{projects.filter(p=>p.featured).map(p=><Card project={p}/>)}</div></section><section class="expertise"><div class="shell expertise-grid"><div><p class="eyebrow">AREAS OF EXPERTISE</p><h2>Technical depth.<br/><em>Business context.</em></h2><p>My work brings together digital asset operations, financial analysis and practical systems design.</p></div><div class="expertise-list"><div><span>01</span><strong>Blockchain analytics</strong><p>On-chain activity, transaction interpretation and access controls.</p></div><div><span>02</span><strong>Treasury &amp; risk</strong><p>Fund tracking, market liquidity and financial decision support.</p></div><div><span>03</span><strong>Operational systems</strong><p>Process engineering, automation and clear reporting.</p></div></div></div></section><section class="shell closing"><p class="eyebrow">LET'S CONNECT</p><h2>Thoughtful analysis.<br/><em>Practical outcomes.</em></h2><p>Explore the work or connect with me to continue the conversation.</p><div class="actions"><a class="button primary" href="https://www.linkedin.com/in/thiago-freitas-09135213/">Connect on LinkedIn</a><a class="button secondary" href="https://github.com/JKtranslator">View GitHub</a></div></section></Base>
+<Base>
+  <section class="shell hero">
+    <div>
+      <p class="eyebrow">Thiago Freitas · Blockchain analytics / Risk / Treasury</p>
+      <h1>Selected work<span class="accent">.</span></h1>
+    </div>
+    <p class="hero-side">Applications that make on-chain activity, permissions and treasury positions easier to read and decide on.</p>
+  </section>
+
+  <section class="shell carousel" aria-roledescription="carousel" aria-label="Featured projects">
+    <div class="carousel-top">
+      <span class="eyebrow muted">Featured</span>
+      <span class="counter" aria-hidden="true"><b data-current>01</b> / {pad(featured.length)}</span>
+    </div>
+    <div class="slides">
+      {featured.map((p, i) => (
+        <article class="slide" id={`slide-${p.slug}`} role="group" aria-roledescription="slide" aria-label={`${i + 1} of ${featured.length}: ${p.name}`} hidden={i !== 0}>
+          <a class="slide-media" href={`/projects/${p.slug}/`} tabindex="-1" aria-hidden="true"><Shot project={p} eager={i === 0} /></a>
+          <div class="slide-copy">
+            <span class:list={['pill', { 'pill-lock': p.status === 'Restricted access' }]}>{p.status}</span>
+            <h2><a href={`/projects/${p.slug}/`}>{p.name}</a></h2>
+            <p>{p.description}</p>
+            <ul class="tags" aria-label="Technologies">{p.tech.map((t) => <li>{t}</li>)}</ul>
+            <div class="actions">
+              {p.live && <a class="btn btn-primary" href={p.live}>{p.status === 'Restricted access' ? 'Open interface' : 'Open application'} ↗</a>}
+              <a class="btn" href={`/projects/${p.slug}/`}>Case study</a>
+            </div>
+            {p.related && (
+              <p class="related">Also: {p.related.map((r, j) => <>{j > 0 && ' · '}<a href={r.url}>{r.label} ↗</a></>)}</p>
+            )}
+          </div>
+        </article>
+      ))}
+    </div>
+    <div class="carousel-nav">
+      <div class="thumbs" role="tablist" aria-label="Choose a project">
+        {featured.map((p, i) => (
+          <button class="thumb" type="button" role="tab" aria-controls={`slide-${p.slug}`} aria-selected={i === 0 ? 'true' : 'false'} tabindex={i === 0 ? 0 : -1} data-index={i}>
+            <span class="thumb-img">{p.image ? <img src={p.image} alt="" width="144" height="90" loading="lazy" /> : null}</span>
+            <span class="thumb-label">{p.short}</span>
+          </button>
+        ))}
+      </div>
+      <div class="arrows">
+        <button class="icon-btn" type="button" data-step="-1" aria-label="Previous project">←</button>
+        <button class="icon-btn" type="button" data-step="1" aria-label="Next project">→</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="shell directory" aria-labelledby="all-heading">
+    <div class="section-head">
+      <h2 id="all-heading">All projects</h2>
+      <a class="link-strong" href="/projects/">Filter the catalogue →</a>
+    </div>
+    <p class="group-label">Applications</p>
+    <ul class="rows">
+      {apps.map((p, i) => (
+        <li class="row">
+          <span class="row-n">{pad(i + 1)}</span>
+          <a class="row-thumb" href={`/projects/${p.slug}/`} tabindex="-1" aria-hidden="true">{p.image ? <img src={p.image} alt="" width="144" height="90" loading="lazy" /> : null}</a>
+          <div class="row-main">
+            <h3><a href={`/projects/${p.slug}/`}>{p.name}</a></h3>
+            <p>{p.eyebrow.toLowerCase()} · {p.tech.slice(0, 3).join(', ')}</p>
+          </div>
+          <span class:list={['pill', { 'pill-lock': p.status === 'Restricted access' }]}>{p.status}</span>
+          <div class="row-links">
+            {p.live && <a class="link-strong" href={p.live} aria-label={`Open ${p.name}`}>Open ↗</a>}
+            <a href={`/projects/${p.slug}/`} aria-label={`${p.name} case study`}>Details</a>
+          </div>
+        </li>
+      ))}
+    </ul>
+    <p class="group-label">Documentation &amp; open-source contributions</p>
+    <ul class="rows">
+      {contributions.map((p, i) => (
+        <li class="row">
+          <span class="row-n">{pad(apps.length + i + 1)}</span>
+          <span class="row-thumb row-thumb-text" aria-hidden="true">{p.short}</span>
+          <div class="row-main">
+            <h3><a href={`/projects/${p.slug}/`}>{p.name}</a></h3>
+            <p>{p.description}</p>
+          </div>
+          <span class="pill">{p.status}</span>
+          <div class="row-links">
+            <a class="link-strong" href={p.source} aria-label={`${p.name} on GitHub`}>GitHub ↗</a>
+            <a href={`/projects/${p.slug}/`} aria-label={`${p.name} details`}>Details</a>
+          </div>
+        </li>
+      ))}
+    </ul>
+  </section>
+
+  <section class="shell strip">
+    <div class="strip-copy">
+      <p class="eyebrow">About</p>
+      <h2>Analysis grounded in operations.</h2>
+      <p>I build analytical tools and operational systems for digital asset management: on-chain data, smart contract permissions, financial risk and workflow automation.</p>
+    </div>
+    <div class="actions">
+      <a class="btn btn-primary" href="https://www.linkedin.com/in/thiago-freitas-09135213/">LinkedIn ↗</a>
+      <a class="btn" href="https://github.com/JKtranslator">GitHub ↗</a>
+      <a class="btn btn-ghost" href="/about/">More about me</a>
+    </div>
+  </section>
+
+  <script>
+    const root = document.querySelector<HTMLElement>('.carousel');
+    if (root) {
+      const slides = [...root.querySelectorAll<HTMLElement>('.slide')];
+      const tabs = [...root.querySelectorAll<HTMLButtonElement>('.thumb')];
+      const counter = root.querySelector('[data-current]');
+      let current = 0;
+      const show = (i: number, focus = false) => {
+        current = (i + slides.length) % slides.length;
+        slides.forEach((s, k) => { s.hidden = k !== current; });
+        tabs.forEach((t, k) => {
+          t.setAttribute('aria-selected', String(k === current));
+          t.tabIndex = k === current ? 0 : -1;
+        });
+        if (counter) counter.textContent = String(current + 1).padStart(2, '0');
+        if (focus) tabs[current].focus();
+      };
+      tabs.forEach((t, k) => t.addEventListener('click', () => show(k)));
+      root.querySelectorAll<HTMLButtonElement>('[data-step]').forEach((b) =>
+        b.addEventListener('click', () => show(current + Number(b.dataset.step))));
+      root.querySelector('.thumbs')?.addEventListener('keydown', (e) => {
+        const k = (e as KeyboardEvent).key;
+        if (k === 'ArrowRight' || k === 'ArrowLeft') { e.preventDefault(); show(current + (k === 'ArrowRight' ? 1 : -1), true); }
+        if (k === 'Home') { e.preventDefault(); show(0, true); }
+        if (k === 'End') { e.preventDefault(); show(slides.length - 1, true); }
+      });
+      let x0: number | null = null;
+      const media = root.querySelector('.slides');
+      media?.addEventListener('touchstart', (e) => { x0 = (e as TouchEvent).touches[0].clientX; }, { passive: true });
+      media?.addEventListener('touchend', (e) => {
+        if (x0 === null) return;
+        const dx = (e as TouchEvent).changedTouches[0].clientX - x0;
+        if (Math.abs(dx) > 50) show(current + (dx < 0 ? 1 : -1));
+        x0 = null;
+      });
+    }
+  </script>
+</Base>

@@ -1,5 +1,70 @@
 ---
-import Base from '../../layouts/Base.astro'; import Card from '../../components/Card.astro'; import projects from '../../data/projects.json';
-const cats = [...new Set(projects.flatMap(p=>p.categories))];
+import Base from '../../layouts/Base.astro';
+import Card from '../../components/Card.astro';
+import projects from '../../data/projects.json';
+const cats = [...new Set(projects.flatMap((p) => p.categories))];
+const statuses = [...new Set(projects.map((p) => p.status))];
+const groups = [
+  { id: 'apps', title: 'Applications', items: projects.filter((p) => p.kind === 'application') },
+  { id: 'contrib', title: 'Documentation & open-source contributions', items: projects.filter((p) => p.kind !== 'application') },
+];
 ---
-<Base title="Projects | Thiago Freitas"><section class="shell page-head"><p class="eyebrow">SELECTED PROJECTS</p><h1>Work with<br/><em>purpose.</em></h1><p>Analytical applications and documentation at the intersection of blockchain, risk and treasury operations.</p></section><section class="shell catalog"><div class="filters" aria-label="Filter projects"><button class="active" data-filter="All" aria-pressed="true">All projects</button>{cats.map(c=><button data-filter={c} aria-pressed="false">{c}</button>)}</div><p class="filter-count" aria-live="polite">Showing all projects</p><div class="cards">{projects.map(p=><div class="project-item" data-categories={JSON.stringify(p.categories)}><Card project={p}/></div>)}</div></section><script>const buttons=document.querySelectorAll<HTMLButtonElement>('[data-filter]');const items=document.querySelectorAll<HTMLElement>('.project-item');buttons.forEach(b=>b.addEventListener('click',()=>{const f=b.dataset.filter;buttons.forEach(x=>{x.classList.toggle('active',x===b);x.setAttribute('aria-pressed',String(x===b))});let n=0;items.forEach(x=>{const show=f==='All'||JSON.parse(x.dataset.categories||'[]').includes(f);x.hidden=!show;if(show)n++});const count=document.querySelector('.filter-count');if(count)count.textContent=`Showing ${n} ${n===1?'project':'projects'}`}));</script></Base>
+<Base title="Projects | Thiago Freitas" description="Catalogue of Thiago Freitas's blockchain analytics, permissions and treasury applications, with availability, capabilities, live links and public source.">
+  <section class="shell page-head">
+    <p class="eyebrow">Catalogue</p>
+    <h1>Projects<span class="accent">.</span></h1>
+    <p class="lede">Applications for transaction review, permissions, treasury transparency and market liquidity, plus documentation work. Each shows its availability and links straight to the app and source.</p>
+  </section>
+  <section class="shell catalog">
+    <div class="filter-bar">
+      <div class="filters" role="group" aria-label="Filter by capability">
+        <span class="filter-label" aria-hidden="true">Capability</span>
+        <button type="button" data-filter="All" aria-pressed="true">All</button>
+        {cats.map((c) => <button type="button" data-filter={c} aria-pressed="false">{c}</button>)}
+      </div>
+      <div class="filters" role="group" aria-label="Filter by availability">
+        <span class="filter-label" aria-hidden="true">Availability</span>
+        {statuses.map((s) => <button type="button" data-status={s} aria-pressed="false">{s}</button>)}
+      </div>
+    </div>
+    <p class="filter-count" aria-live="polite">Showing {projects.length} projects</p>
+    {groups.map((g) => (
+      <div class="catalog-group" data-group={g.id}>
+        <p class="group-label">{g.title}</p>
+        <div class="cards">
+          {g.items.map((p) => (
+            <div class="project-item" data-categories={JSON.stringify(p.categories)} data-status={p.status}><Card project={p} /></div>
+          ))}
+        </div>
+      </div>
+    ))}
+  </section>
+  <script>
+    const catBtns = [...document.querySelectorAll<HTMLButtonElement>('[data-filter]')];
+    const statBtns = [...document.querySelectorAll<HTMLButtonElement>('button[data-status]')];
+    const items = [...document.querySelectorAll<HTMLElement>('.project-item')];
+    let cat = 'All';
+    let status: string | null = null;
+    const apply = () => {
+      let n = 0;
+      items.forEach((x) => {
+        const show = (cat === 'All' || JSON.parse(x.dataset.categories || '[]').includes(cat)) && (!status || x.dataset.status === status);
+        x.hidden = !show;
+        if (show) n++;
+      });
+      document.querySelectorAll<HTMLElement>('.catalog-group').forEach((g) => { g.hidden = !g.querySelector('.project-item:not([hidden])'); });
+      const c = document.querySelector('.filter-count');
+      if (c) c.textContent = `Showing ${n} ${n === 1 ? 'project' : 'projects'}`;
+    };
+    catBtns.forEach((b) => b.addEventListener('click', () => {
+      cat = b.dataset.filter || 'All';
+      catBtns.forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+      apply();
+    }));
+    statBtns.forEach((b) => b.addEventListener('click', () => {
+      status = status === b.dataset.status ? null : b.dataset.status || null;
+      statBtns.forEach((x) => x.setAttribute('aria-pressed', String(x.dataset.status === status)));
+      apply();
+    }));
+  </script>
+</Base>

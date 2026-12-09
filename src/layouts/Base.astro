@@ -1,6 +1,100 @@
 ---
 import '../styles/global.css';
-const { title = 'Thiago Freitas | Blockchain Analytics & Treasury', description = 'Blockchain analytics, digital asset risk and treasury operations. Selected analytical applications and technical work.' } = Astro.props;
+const {
+  title = 'Thiago Freitas | Blockchain Analytics, Risk & Treasury',
+  description = 'Thiago Freitas: applications for blockchain analytics, digital asset risk and treasury operations.',
+  image = '/social.png',
+} = Astro.props;
 const url = new URL(Astro.url.pathname, Astro.site);
+const path = Astro.url.pathname;
+const nav = [
+  { href: '/projects/', label: 'Projects' },
+  { href: '/about/', label: 'About' },
+  { href: '/about/#contact', label: 'Contact' },
+];
 ---
-<!doctype html><html lang="en"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width"/><title>{title}</title><meta name="description" content={description}/><link rel="canonical" href={url}/><meta property="og:type" content="website"/><meta property="og:title" content={title}/><meta property="og:description" content={description}/><meta property="og:url" content={url}/><meta property="og:image" content={new URL('/social.png', Astro.site)}/><meta name="twitter:card" content="summary_large_image"/><link rel="icon" href="/favicon.svg" type="image/svg+xml"/><script is:inline>try{const t=localStorage.getItem('theme');if(t==='dark'||(!t&&matchMedia('(prefers-color-scheme: dark)').matches))document.documentElement.dataset.theme='dark'}catch(e){}</script></head><body><a class="skip" href="#main">Skip to content</a><header class="header"><div class="shell nav"><a href="/" class="brand"><span class="brand-mark">TF</span><span>Thiago Freitas<small>ANALYTICS &amp; OPERATIONS</small></span></a><nav aria-label="Main navigation"><a href="/projects/">Projects</a><a href="/about/">About</a><a href="/about/#contact">Contact</a></nav><button class="theme" type="button" aria-label="Toggle color theme">◐ <span>Theme</span></button></div></header><main id="main"><slot/></main><footer><div class="shell footer"><div><strong>Thiago Freitas</strong><p>Making complex on-chain activity clearer.</p></div><div><a href="https://github.com/JKtranslator">GitHub</a><a href="https://www.linkedin.com/in/thiago-freitas-09135213/">LinkedIn</a></div><small>Blockchain analytics · Treasury operations · Risk</small></div></footer><script>document.querySelector('.theme')?.addEventListener('click',()=>{const t=document.documentElement.dataset.theme==='dark'?'light':'dark';document.documentElement.dataset.theme=t;try{localStorage.setItem('theme',t)}catch{}});</script></body></html>
+<!doctype html>
+<html lang="en" data-palette="slate">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{title}</title>
+  <meta name="description" content={description} />
+  <meta name="author" content="Thiago Freitas" />
+  <link rel="canonical" href={url} />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Thiago Freitas" />
+  <meta property="og:title" content={title} />
+  <meta property="og:description" content={description} />
+  <meta property="og:url" content={url} />
+  <meta property="og:image" content={new URL(image, Astro.site)} />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="theme-color" content="#0d141b" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="sitemap" href="/sitemap-index.xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&family=Manrope:wght@600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" />
+  <script is:inline>
+    try {
+      const d = document.documentElement;
+      const t = localStorage.getItem('theme');
+      d.dataset.theme = t || (matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
+      const p = localStorage.getItem('palette');
+      if (p === 'slate' || p === 'porcelain' || p === 'graphite') d.dataset.palette = p;
+    } catch (e) {}
+  </script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="shell nav">
+      <a href="/" class="wordmark" aria-label="Thiago Freitas, home">thiago<span>.</span>freitas</a>
+      <nav aria-label="Main">
+        {nav.map((n) => (
+          <a href={n.href} aria-current={path.startsWith(n.href.replace(/#.*$/, '')) && !n.href.includes('#') ? 'page' : undefined}>{n.label}</a>
+        ))}
+      </nav>
+      <button class="icon-btn theme-toggle" type="button" aria-label="Switch between light and dark theme">
+        <svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5" /><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8" /></svg>
+        <svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z" /></svg>
+      </button>
+    </div>
+  </header>
+  <main id="main"><slot /></main>
+  <footer class="site-footer">
+    <div class="shell footer-grid">
+      <div>
+        <a href="/" class="wordmark">thiago<span>.</span>freitas</a>
+        <p>Blockchain analytics · Digital asset risk · Treasury operations</p>
+      </div>
+      <div class="footer-links">
+        <a href="https://github.com/JKtranslator" rel="me">GitHub ↗</a>
+        <a href="https://www.linkedin.com/in/thiago-freitas-09135213/" rel="me">LinkedIn ↗</a>
+      </div>
+      <fieldset class="palette-picker">
+        <legend>Style</legend>
+        <button type="button" data-palette="slate" aria-pressed="true"><i></i>Slate</button>
+        <button type="button" data-palette="porcelain" aria-pressed="false"><i></i>Porcelain</button>
+        <button type="button" data-palette="graphite" aria-pressed="false"><i></i>Graphite</button>
+      </fieldset>
+    </div>
+  </footer>
+  <script>
+    const root = document.documentElement;
+    document.querySelector('.theme-toggle')?.addEventListener('click', () => {
+      const t = root.dataset.theme === 'dark' ? 'light' : 'dark';
+      root.dataset.theme = t;
+      try { localStorage.setItem('theme', t); } catch {}
+    });
+    const swatches = document.querySelectorAll<HTMLButtonElement>('.palette-picker button');
+    const sync = () => swatches.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.palette === root.dataset.palette)));
+    swatches.forEach((b) => b.addEventListener('click', () => {
+      root.dataset.palette = b.dataset.palette;
+      try { localStorage.setItem('palette', b.dataset.palette || 'slate'); } catch {}
+      sync();
+    }));
+    sync();
+  </script>
+</body>
+</html>

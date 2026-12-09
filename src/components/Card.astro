@@ -1,4 +1,22 @@
 ---
-const { project:p } = Astro.props;
+import Shot from './Shot.astro';
+const { project: p } = Astro.props;
+const restricted = p.status === 'Restricted access';
 ---
-<article class="card"><div class="card-top"><span class="eyebrow">{p.eyebrow}</span><span class="status">{p.status}</span></div><h3><a href={`/projects/${p.slug}/`}>{p.name}</a></h3><p>{p.description}</p><div class="tags">{p.tech.map((t:string)=><span>{t}</span>)}</div><div class="card-links"><a href={`/projects/${p.slug}/`}>Explore case study <span aria-hidden="true">↗</span></a>{p.live && <a href={p.live}>View application</a>}</div></article>
+<article class="card">
+  <a class="card-media" href={`/projects/${p.slug}/`} tabindex="-1" aria-hidden="true"><Shot project={p} label={false} /></a>
+  <div class="card-body">
+    <div class="card-meta">
+      <span class="eyebrow">{p.eyebrow}</span>
+      <span class:list={['pill', { 'pill-lock': restricted }]}>{p.status}</span>
+    </div>
+    <h3><a href={`/projects/${p.slug}/`}>{p.name}</a></h3>
+    <p>{p.description}</p>
+    <ul class="tags" aria-label="Technologies">{p.tech.map((t: string) => <li>{t}</li>)}</ul>
+    <div class="card-links">
+      {p.live && <a class="link-strong" href={p.live}>{restricted ? 'Open interface' : 'Open app'} ↗</a>}
+      <a href={`/projects/${p.slug}/`}>Case study</a>
+      {p.source && <a href={p.source}>Source</a>}
+    </div>
+  </div>
+</article>

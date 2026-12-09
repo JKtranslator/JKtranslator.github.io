@@ -1,0 +1,14 @@
+---
+// Framed project visual: a real screenshot, a labelled diagram, or a typographic tile.
+const { project: p, eager = false, label = true } = Astro.props;
+---
+<figure class:list={['shot', p.image ? `shot-${p.imageKind}` : 'shot-tile']}>
+  <div class="shot-bar" aria-hidden="true"><i></i><i></i><i></i><span>{p.live ? new URL(p.live).host + new URL(p.live).pathname : 'github.com'}</span></div>
+  {p.image ? (
+    <img src={p.image} alt={p.imageAlt} width="1440" height="900" loading={eager ? 'eager' : 'lazy'} decoding="async" />
+  ) : (
+    <div class="tile" aria-hidden="true"><span>{p.eyebrow}</span><strong>{p.short}</strong></div>
+  )}
+  {label && p.imageKind === 'diagram' && <figcaption>Illustrative diagram · not a screenshot</figcaption>}
+  {label && p.imageKind === 'screenshot' && <figcaption>Public page · screenshot</figcaption>}
+</figure>
