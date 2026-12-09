@@ -14,7 +14,7 @@ try {
   await page.getByRole('tab').nth(4).click();
   if (await visible() !== 'slide-buyback-simulator') fail('Carousel thumbnail failed');
   await page.getByRole('tab').nth(4).press('ArrowRight');
-  if (await visible() !== 'slide-treasury-operations-dashboard') fail('Carousel keyboard wrap failed');
+  if (await visible() !== 'slide-bespoke-funds-dashboard') fail('Carousel keyboard wrap failed');
   await page.screenshot({ path: 'site-check.png' });
   // Theme
   const before = await page.locator('html').getAttribute('data-theme');
@@ -33,7 +33,7 @@ try {
   // No sideways scroll on phones
   for (const w of [360, 375, 412]) {
     await page.setViewportSize({ width: w, height: 800 });
-    for (const path of ['/', '/projects/', '/projects/permissions-explorer/', '/projects/treasury-operations-dashboard/', '/demo/funds-dashboard/', '/about/']) {
+    for (const path of ['/', '/projects/', '/projects/permissions-explorer/', '/projects/bespoke-funds-dashboard/', '/demo/funds-dashboard/', '/about/']) {
       await page.goto(base + path);
       if (await page.evaluate(() => document.documentElement.scrollWidth > innerWidth)) fail(`Horizontal overflow at ${w}px on ${path}`);
     }
