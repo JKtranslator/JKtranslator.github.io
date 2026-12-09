@@ -11,8 +11,9 @@ const tmp = path.resolve('.capture-tmp');
 mkdirSync(tmp, { recursive: true });
 const b = await chromium.launch({ executablePath: process.env.BROWSER_PATH || 'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe', headless: true });
 const p = await b.newPage({ viewport: { width: 1180, height: 900 }, deviceScaleFactor: 1.5 });
+await p.addInitScript(() => { try { localStorage.setItem('theme', 'light'); } catch (e) {} });
 await p.goto(base, { waitUntil: 'networkidle' });
-await p.addStyleTag({ content: '.navbar{position:static!important} .demo-banner{display:none} .sidenav{display:none!important} .wrap{margin:0 auto!important}' });
+await p.addStyleTag({ content: '.site,.bar{position:static!important} .sidenav{display:none!important} .layout{grid-template-columns:minmax(0,1fr)!important} details.why{display:none!important}' });
 const shots = [];
 async function shot(name, locator, hideCss = '') {
   const tag = hideCss ? await p.addStyleTag({ content: hideCss }) : null;
@@ -22,20 +23,20 @@ async function shot(name, locator, hideCss = '') {
   shots.push(name);
 }
 await p.setViewportSize({ width: 1200, height: 750 });
-await p.screenshot({ path: path.join(tmp, 'bespoke-funds-dashboard.png') });
-shots.push('bespoke-funds-dashboard');
+await p.screenshot({ path: path.join(tmp, 'treasury-operations-dashboard.png') });
+shots.push('treasury-operations-dashboard');
 await p.setViewportSize({ width: 1180, height: 900 });
-await shot('bespoke-yield', '#perfSection', '#perfUsd{display:none}');
-await shot('bespoke-ladder', '#ladderSection');
-await shot('bespoke-limits', '#limitsSection');
+await shot('treasury-yield', '#perfSection', '#perfUsd{display:none}');
+await shot('treasury-ladder', '#ladderSection');
+await shot('treasury-limits', '#limitsSection');
 await p.click('.seg.views [data-v="execution"]');
-await shot('bespoke-strategies', '#stratSection', '#sleeveUsd, #sleeveRewards{display:none}');
-await shot('bespoke-engine', '#movesSection');
+await shot('treasury-strategies', '#stratSection', '#sleeveUsd, #sleeveRewards{display:none}');
+await shot('treasury-engine', '#movesSection');
 await p.click('[data-p="Morpho"]'); await p.click('[data-a="deposit"]'); await p.click('[data-t="USDC"]'); await p.click('[data-amt="all"]'); await p.click('[data-v2="Steakhouse USDC"]'); await p.click('#dBuild');
-await shot('bespoke-desk', '#deskSection');
-await shot('bespoke-review', '#safeSection');
+await shot('treasury-desk', '#deskSection');
+await shot('treasury-review', '#safeSection');
 await p.click('#permMap .nd >> nth=4');
-await shot('bespoke-permissions', '#permSection');
+await shot('treasury-permissions', '#permSection');
 await b.close();
 for (const n of shots) {
   execFileSync('python', ['-c', `from PIL import Image\nim=Image.open(r'${path.join(tmp, n + '.png')}').convert('RGB')\nim.save(r'${path.resolve('public/previews', n + '.jpg')}', quality=84, optimize=True, progressive=True)\nprint('${n}', im.size)`], { stdio: 'inherit' });
