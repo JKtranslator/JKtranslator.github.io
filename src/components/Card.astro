@@ -1,0 +1,4 @@
+---
+const { project:p } = Astro.props;
+---
+<article class="card"><div class="card-top"><span class="eyebrow">{p.eyebrow}</span><span class="status">{p.status}</span></div><h3><a href={`/projects/${p.slug}/`}>{p.name}</a></h3><p>{p.description}</p><div class="tags">{p.tech.map((t:string)=><span>{t}</span>)}</div><div class="card-links"><a href={`/projects/${p.slug}/`}>Explore case study <span aria-hidden="true">↗</span></a>{p.live && <a href={p.live}>View application</a>}</div></article>

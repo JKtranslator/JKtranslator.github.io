@@ -1,0 +1,9 @@
+import { writeFile, readFile } from 'node:fs/promises';
+const token=process.env.GITHUB_TOKEN;
+const headers={'Accept':'application/vnd.github+json','User-Agent':'portfolio-discovery',...(token?{Authorization:`Bearer ${token}`}:{})};
+async function api(url){const r=await fetch(url,{headers});if(!r.ok)throw Error(`GitHub API ${r.status}: ${url}`);return r.json()}
+async function status(url){try{const r=await fetch(url,{redirect:'follow',signal:AbortSignal.timeout(15000)});return r.status}catch{return null}}
+const all=[];for(let page=1;;page++){const batch=await api(`https://api.github.com/users/JKtranslator/repos?type=owner&per_page=100&page=${page}`);all.push(...batch);if(batch.length<100)break}
+const curated=JSON.parse(await readFile('src/data/projects.json','utf8'));const seen=new Set();const results=[];
+for(const repo of all){if(repo.private||repo.owner.login.toLowerCase()!=='jktranslator')continue;const key=repo.full_name.toLowerCase();if(seen.has(key))continue;seen.add(key);const candidate=`https://jktranslator.github.io/${repo.name}/`;const [http,readme]=await Promise.all([status(candidate),fetch(`https://api.github.com/repos/${repo.full_name}/readme`,{headers})]);const metadata=readme.ok?await readme.json():null;results.push({name:repo.name,repository:repo.html_url,fork:repo.fork,archived:repo.archived,updated_at:repo.updated_at,homepage:repo.homepage||null,pages_candidate:candidate,pages_http_status:http,readme_present:readme.ok,readme_path:metadata?.path||null,curated:curated.some(p=>p.source.toLowerCase()===repo.html_url.toLowerCase()),review_status:'pending'});}
+results.sort((a,b)=>a.name.localeCompare(b.name));await writeFile('src/data/discovered.json',JSON.stringify({checked_at:new Date().toISOString(),note:'Public repository metadata only. Candidate URLs and README presence require editorial review.',repositories:results},null,2)+'\n');console.log(`Checked ${results.length} public repositories.`);
