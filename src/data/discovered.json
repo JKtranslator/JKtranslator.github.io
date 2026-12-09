@@ -1,5 +1,5 @@
 {
-  "checked_at": "2026-12-09T17:05:01.972Z",
+  "checked_at": "2026-12-09T17:08:04.659Z",
   "note": "Public repository metadata only. Candidate URLs and README presence require editorial review.",
   "repositories": [
     {
@@ -95,6 +95,34 @@
       "homepage": null,
       "pages_candidate": "https://jktranslator.github.io/ens-foundation-proposer/",
       "pages_http_status": 200,
+      "readme_present": true,
+      "readme_path": "README.md",
+      "curated": false,
+      "review_status": "pending"
+    },
+    {
+      "name": "JKtranslator",
+      "repository": "https://github.com/JKtranslator/JKtranslator",
+      "fork": false,
+      "archived": false,
+      "updated_at": "2026-12-09T17:07:29Z",
+      "homepage": null,
+      "pages_candidate": "https://jktranslator.github.io/JKtranslator/",
+      "pages_http_status": 404,
+      "readme_present": true,
+      "readme_path": "README.md",
+      "curated": false,
+      "review_status": "pending"
+    },
+    {
+      "name": "JKtranslator.github.io",
+      "repository": "https://github.com/JKtranslator/JKtranslator.github.io",
+      "fork": false,
+      "archived": false,
+      "updated_at": "2026-12-09T17:07:37Z",
+      "homepage": null,
+      "pages_candidate": "https://jktranslator.github.io/JKtranslator.github.io/",
+      "pages_http_status": 404,
       "readme_present": true,
       "readme_path": "README.md",
       "curated": false,
