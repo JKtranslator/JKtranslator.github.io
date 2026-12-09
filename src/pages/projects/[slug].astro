@@ -8,7 +8,7 @@ export function getStaticPaths() {
 const { project: p } = Astro.props;
 const i = projects.findIndex((x) => x.slug === p.slug);
 const next = projects[(i + 1) % projects.length];
-const restricted = p.status === 'Restricted access';
+const restricted = ['Restricted access', 'Internal tool'].includes(p.status);
 const steps = p.architecture.split('→').map((s: string) => s.trim());
 ---
 <Base title={`${p.name} | Thiago Freitas`} description={p.description} image={p.imageKind === 'screenshot' ? p.image : undefined}>
@@ -34,6 +34,8 @@ const steps = p.architecture.split('→').map((s: string) => s.trim());
   <div class="shell case-layout">
     <nav class="case-toc" aria-label="On this page">
       <a href="#purpose">Purpose</a>
+      {p.gallery && <a href="#delivers">What it delivers</a>}
+      {p.sections && <a href="#inside">What's inside</a>}
       <a href="#architecture">Architecture</a>
       <a href="#data">Data sources</a>
       <a href="#controls">Controls</a>
@@ -42,6 +44,23 @@ const steps = p.architecture.split('→').map((s: string) => s.trim());
     </nav>
     <div class="case-content">
       <section id="purpose"><h2>Purpose</h2><p>{p.problem}</p><p>{p.purpose}</p></section>
+      {p.gallery && (
+        <section id="delivers">
+          <h2>What it delivers</h2>
+          {p.gallery.map((g: { src: string; title: string; caption: string; alt: string }) => (
+            <figure class="gallery-item">
+              <div class="shot"><div class="shot-bar" aria-hidden="true"><i></i><i></i><i></i><span>{g.title}</span></div><img src={g.src} alt={g.alt} width="1440" height="900" loading="lazy" decoding="async" /><figcaption>Illustrative mockup · sample data</figcaption></div>
+              <p><strong>{g.title}.</strong> {g.caption}</p>
+            </figure>
+          ))}
+        </section>
+      )}
+      {p.sections && (
+        <section id="inside">
+          <h2>What's inside</h2>
+          <ol class="modules-grid">{p.sections.map((m: { title: string; text: string }, k: number) => <li><span>{String(k + 1).padStart(2, '0')}</span><h3>{m.title}</h3><p>{m.text}</p></li>)}</ol>
+        </section>
+      )}
       <section id="architecture">
         <h2>Architecture</h2>
         <ol class="flow">{steps.map((s: string, k: number) => <li><span>{String(k + 1).padStart(2, '0')}</span>{s}</li>)}</ol>

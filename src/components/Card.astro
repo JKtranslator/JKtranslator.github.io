@@ -1,7 +1,7 @@
 ---
 import Shot from './Shot.astro';
 const { project: p } = Astro.props;
-const restricted = p.status === 'Restricted access';
+const restricted = ['Restricted access', 'Internal tool'].includes(p.status);
 ---
 <article class="card">
   <a class="card-media" href={`/projects/${p.slug}/`} tabindex="-1" aria-hidden="true"><Shot project={p} label={false} /></a>

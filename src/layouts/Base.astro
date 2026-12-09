@@ -14,7 +14,7 @@ const nav = [
 ];
 ---
 <!doctype html>
-<html lang="en" data-palette="slate">
+<html lang="en">
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -29,19 +29,17 @@ const nav = [
   <meta property="og:url" content={url} />
   <meta property="og:image" content={new URL(image, Astro.site)} />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="theme-color" content="#0d141b" />
+  <meta name="theme-color" content="#0a0f1e" />
   <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
   <link rel="sitemap" href="/sitemap-index.xml" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&family=Manrope:wght@600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Sora:wght@600;700;800&display=swap" />
   <script is:inline>
     try {
       const d = document.documentElement;
       const t = localStorage.getItem('theme');
       d.dataset.theme = t || (matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
-      const p = localStorage.getItem('palette');
-      if (p === 'slate' || p === 'porcelain' || p === 'graphite') d.dataset.palette = p;
     } catch (e) {}
   </script>
 </head>
@@ -72,12 +70,6 @@ const nav = [
         <a href="https://github.com/JKtranslator" rel="me">GitHub ↗</a>
         <a href="https://www.linkedin.com/in/thiago-freitas-09135213/" rel="me">LinkedIn ↗</a>
       </div>
-      <fieldset class="palette-picker">
-        <legend>Style</legend>
-        <button type="button" data-palette="slate" aria-pressed="true"><i></i>Slate</button>
-        <button type="button" data-palette="porcelain" aria-pressed="false"><i></i>Porcelain</button>
-        <button type="button" data-palette="graphite" aria-pressed="false"><i></i>Graphite</button>
-      </fieldset>
     </div>
   </footer>
   <script>
@@ -87,14 +79,6 @@ const nav = [
       root.dataset.theme = t;
       try { localStorage.setItem('theme', t); } catch {}
     });
-    const swatches = document.querySelectorAll<HTMLButtonElement>('.palette-picker button');
-    const sync = () => swatches.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.palette === root.dataset.palette)));
-    swatches.forEach((b) => b.addEventListener('click', () => {
-      root.dataset.palette = b.dataset.palette;
-      try { localStorage.setItem('palette', b.dataset.palette || 'slate'); } catch {}
-      sync();
-    }));
-    sync();
   </script>
 </body>
 </html>

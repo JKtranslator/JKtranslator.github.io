@@ -2,15 +2,15 @@
   <title id="t">Transaction review flow (illustrative)</title>
   <desc id="d">Illustrative diagram, not a screenshot: a transaction is decoded into nested calls and permission changes, then summarised in a review report with flags.</desc>
   <defs>
-    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0f1a21"/><stop offset="1" stop-color="#16262d"/></linearGradient>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0a0f1e"/><stop offset="1" stop-color="#141b36"/></linearGradient>
     <style>
-      .m{font:500 22px 'DM Mono',ui-monospace,monospace;letter-spacing:.08em;fill:#8aa29f}
-      .h{font:700 40px 'Manrope','Segoe UI',sans-serif;fill:#eef3f1;letter-spacing:-.02em}
-      .b{font:500 26px 'Manrope','Segoe UI',sans-serif;fill:#dbe5e2}
-      .s{font:400 21px 'DM Mono',ui-monospace,monospace;fill:#8aa29f}
-      .box{fill:#132028;stroke:#2c4046;stroke-width:2}
-      .hot{fill:#173029;stroke:#8fdcc0;stroke-width:2.5}
-      .ln{stroke:#3c5459;stroke-width:2.5;fill:none}
+      .m{font:500 22px 'JetBrains Mono',ui-monospace,monospace;letter-spacing:.08em;fill:#9aa3bf}
+      .h{font:700 40px 'Sora','Segoe UI',sans-serif;fill:#eef1fa;letter-spacing:-.02em}
+      .b{font:500 26px 'Sora','Segoe UI',sans-serif;fill:#dfe3f0}
+      .s{font:400 21px 'JetBrains Mono',ui-monospace,monospace;fill:#9aa3bf}
+      .box{fill:#111831;stroke:#2a3558;stroke-width:2}
+      .hot{fill:#2a1d26;stroke:#ff8463;stroke-width:2.5}
+      .ln{stroke:#3a4670;stroke-width:2.5;fill:none}
     </style>
   </defs>
   <rect width="1440" height="900" fill="url(#bg)"/>
@@ -21,13 +21,13 @@
   <text x="130" y="345" class="m">01 · INPUT</text>
   <text x="130" y="405" class="b">Transaction hash</text>
   <text x="130" y="445" class="b">or calldata</text>
-  <rect x="130" y="490" width="270" height="56" rx="8" fill="#0d161c" stroke="#2c4046"/>
+  <rect x="130" y="490" width="270" height="56" rx="8" fill="#0a0f1e" stroke="#2a3558"/>
   <text x="150" y="526" class="s">0x…</text>
 
   <path d="M436 440 H530" class="ln"/><path d="M518 430 l14 10 -14 10" class="ln"/>
 
   <rect x="550" y="250" width="380" height="380" rx="14" class="hot"/>
-  <text x="584" y="305" class="m" fill="#8fdcc0">02 · DECODE</text>
+  <text x="584" y="305" class="m" fill="#ff8463">02 · DECODE</text>
   <rect x="584" y="335" width="312" height="60" rx="8" class="box"/><text x="604" y="373" class="s">Safe execTransaction</text>
   <rect x="614" y="410" width="282" height="60" rx="8" class="box"/><text x="634" y="448" class="s">MultiSend · 3 calls</text>
   <rect x="644" y="485" width="252" height="60" rx="8" class="box"/><text x="664" y="523" class="s">Roles: scope fn</text>
@@ -38,9 +38,9 @@
   <rect x="1044" y="290" width="300" height="300" rx="14" class="box"/>
   <text x="1078" y="345" class="m">03 · REVIEW</text>
   <text x="1078" y="405" class="b">Readable report</text>
-  <circle cx="1092" cy="452" r="9" fill="#8fdcc0"/><text x="1112" y="460" class="s">calls decoded</text>
+  <circle cx="1092" cy="452" r="9" fill="#ff8463"/><text x="1112" y="460" class="s">calls decoded</text>
   <circle cx="1092" cy="497" r="9" fill="#e7c27a"/><text x="1112" y="505" class="s">check flagged</text>
-  <circle cx="1092" cy="542" r="9" fill="#8fdcc0"/><text x="1112" y="550" class="s">asset movements</text>
+  <circle cx="1092" cy="542" r="9" fill="#ff8463"/><text x="1112" y="550" class="s">asset movements</text>
 
   <text x="96" y="790" class="s">Illustrative only. The live tool needs an authenticated backend; no real transaction is shown.</text>
 </svg>
