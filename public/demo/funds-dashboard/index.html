@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Funds dashboard · interactive mockup · Thiago Freitas</title>
+<meta name="description" content="Interactive mockup of a treasury funds dashboard: holdings, yield against benchmark, liquidity ladder, limits, rebalancing engine, transaction desk, Safe review and Roles permissions. Sample data only.">
+<meta name="robots" content="noindex">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+<div class="demo-banner">Interactive mockup with sample data. It reproduces the internal dashboard's sections; nothing here connects to a chain, a Safe or a bot. <a href="/projects/bespoke-funds-dashboard/">Back to the case study</a></div>
+
+<nav class="sidenav" id="sidenav" aria-label="Sections">
+  <div class="navseg"><button data-v="holdings" aria-pressed="true">Holdings</button><button data-v="execution" aria-pressed="false">Execution</button></div>
+  <div id="navlist"></div>
+</nav>
+
+<div class="wrap">
+  <div class="mast">
+    <div>
+      <h1>Funds dashboard <span class="lt">— holdings, policy, execution</span></h1>
+      <div class="sub">Example Treasury · internal working view · not a recommendation until reviewed</div>
+    </div>
+    <div class="mast-r">
+      <div class="stamp">Snapshot <b>8 Dec 2026 15:34 UTC</b> · live read 16:19 UTC</div>
+      <div class="stamp"><span class="exec-state">executor: ready</span></div>
+    </div>
+  </div>
+
+  <div class="navbar" id="navbar">
+    <div class="seg clients" role="tablist" aria-label="Fund">
+      <button aria-pressed="true">Fund A</button><button aria-pressed="false">Fund B</button><button aria-pressed="false">Fund C</button><button aria-pressed="false">Fund D</button><button class="house-pill" aria-pressed="false">Firm-wide</button>
+    </div>
+    <div class="navright">
+      <button class="btn ghost" type="button" data-toast="Refresh re-reads positions, Safe balances and APYs. In this mockup the data is fixed.">↻ Refresh</button>
+      <div class="seg views" role="tablist" aria-label="View">
+        <button data-v="holdings" aria-pressed="true">Holdings</button><button data-v="execution" aria-pressed="false">Execution</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ HOLDINGS ============ -->
+  <div class="view" data-view="holdings">
+    <section id="heroSection" data-nav="Overview" data-sub="The month so far" data-rag="g">
+      <div class="eyebrow">Overview · December 2026 · 8 days to 8 Dec</div>
+      <h2 id="heroTitle">Earning 0.10% month to date</h2>
+      <div class="hero card-w" id="hero"></div>
+    </section>
+
+    <section id="perfSection" data-nav="Yield vs benchmark" data-sub="Each position's yield against its benchmark" data-rag="g">
+      <div class="eyebrow">Yield vs benchmark</div>
+      <h2>Each position against its benchmark, day by day</h2>
+      <p class="lead">10 Sept to 8 Dec 2026, 90 days. Every line is the same measure, the venue's daily spot APY averaged over the trailing 30 days, so a position is compared with its benchmark like for like; the days above and below count the days both had a figure. Tick a row to show or hide its line; hover or tap the chart for the day.</p>
+      <div id="perfEth"></div>
+      <div id="perfUsd"></div>
+    </section>
+
+    <section id="ladderSection" data-nav="Liquidity" data-sub="How fast the book turns back into cash" data-rag="g">
+      <div class="eyebrow">Liquidity</div>
+      <h2>Liquidity ladder — how fast the book turns back into cash</h2>
+      <div class="card-w">
+        <div class="tbl-top"><span>Totals by exit window. <b>Click a row</b> to see the venues in it.</span><span><button class="lnk" id="ladAll">expand all</button> · <button class="lnk" id="ladNone">collapse all</button></span></div>
+        <div class="scroll"><table class="tbl ladder" id="ladder"></table></div>
+      </div>
+    </section>
+
+    <section id="limitsSection" data-nav="Limits" data-sub="Limits and headroom" data-rag="w">
+      <div class="eyebrow">Limits</div>
+      <h2>Limits and headroom</h2>
+      <p class="lead">Every limit in the investment policy, read against the live book: how close each one is, the dollars of headroom left and what a rebalance would have to move to clear it.</p>
+      <div class="scroll"><table class="tbl limits" id="limits"></table></div>
+    </section>
+  </div>
+
+  <!-- ============ EXECUTION ============ -->
+  <div class="view" data-view="execution" hidden>
+    <section id="stratSection" data-nav="Current strategies" data-sub="Every position, by sleeve" data-rag="g">
+      <div class="eyebrow">Current strategies</div>
+      <h2>Where the money sits, venue by venue</h2>
+      <p class="lead">Every venue the Roles let the Safe use, held or not, ranked by APY. <b>Exit</b> opens a withdraw on the desk; the box on the left picks a position for a manual move.</p>
+      <div id="sleeveUsd"></div>
+      <div id="sleeveEth"></div>
+      <div id="sleeveRewards"></div>
+    </section>
+
+    <section id="movesSection" data-nav="Rebalancing engine" data-sub="Permitted moves under your thresholds" data-rag="g">
+      <div class="eyebrow">Rebalancing engine</div>
+      <h2>Permitted moves under your thresholds</h2>
+      <p class="lead">Each idle balance or laggard is matched to the best venue the Roles permit, with the rate <b>after</b> our deposit dilutes it and the swap cost netted over a year. Change a threshold and the list is recomputed.</p>
+      <div class="thr">
+        <label>Minimum pickup <input type="number" id="thrBps" value="25" min="0" step="5"> bps</label>
+        <label>Minimum size <input type="number" id="thrSize" value="100000" min="0" step="50000"> USD</label>
+        <label>Max share of a venue <input type="number" id="thrShare" value="60" min="1" max="100"> %</label>
+      </div>
+      <div id="moves"></div>
+    </section>
+
+    <section id="deskSection" data-nav="The desk" data-sub="Any transaction the Roles allow, built here" data-rag="g">
+      <div class="eyebrow">The desk</div>
+      <h2>Any transaction the Roles allow, built here</h2>
+      <p class="lead">The proposer bot's <b>/build</b> wizard without the chat: the same protocols, actions, tokens and vaults, filtered by the Safe's balances and the Roles permissions, and the same build → simulate → propose path. Nothing is signed on this page.</p>
+      <div class="desk-card" id="desk"></div>
+    </section>
+
+    <section id="safeSection" data-nav="Safe queue" data-sub="Review, simulate, sign" data-rag="w">
+      <div class="eyebrow">Safe</div>
+      <h2>In the Safe queue: review before anyone signs</h2>
+      <p class="lead">Every queued transaction is decoded call by call, checked against the Roles, simulated and flagged before a signer opens the Safe app. Each one gets a <b>Delete</b> here; the Safe service lets only the proposer (the bot) remove it.</p>
+      <div class="desk-card" id="queue"></div>
+    </section>
+
+    <section id="permSection" data-nav="Permissions" data-sub="The Roles drawn as a map" data-rag="g">
+      <div class="eyebrow">Permissions</div>
+      <h2>What the Roles let the Safe call, drawn as a map</h2>
+      <p class="lead">The live Roles permissions of the pair the desk acts on: the avatar Safe on the left, one box per protocol, and on each line the actions the role may take there. Click a line or a box for the functions behind it: the contract, the selector, the conditions on the arguments in words, and whether the call may send ETH or delegatecall. Read-only.</p>
+      <div class="perm-tools">
+        <label class="asset">Asset <input id="permAsset" placeholder="USDC, wstETH…"></label>
+        <div class="seg small"><button data-pm="map" aria-pressed="true">Map</button><button data-pm="list" aria-pressed="false">List</button></div>
+      </div>
+      <div class="kpis" id="permKpis"></div>
+      <div class="perm-wrap">
+        <div class="perm-map" id="permMap"></div>
+        <aside class="perm-side" id="permSide"></aside>
+      </div>
+      <div class="scroll" id="permList" hidden></div>
+    </section>
+  </div>
+
+  <footer class="foot">Sample data for an illustrative fund. Sources the real dashboard reads: portfolio API, Safe Transaction Service, Etherscan, the proposer bot's Roles (permitted venues), vaults.fyi and DeFiLlama yields.</footer>
+</div>
+
+<div class="modal" id="modal" hidden><div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modalTitle"><button class="x" id="modalX" aria-label="Close">×</button><div id="modalBody"></div></div></div>
+<div class="toast" id="toast" hidden></div>
+<script src="./app.js"></script>
+</body>
+</html>

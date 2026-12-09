@@ -33,7 +33,7 @@ try {
   // No sideways scroll on phones
   for (const w of [360, 375, 412]) {
     await page.setViewportSize({ width: w, height: 800 });
-    for (const path of ['/', '/projects/', '/projects/permissions-explorer/', '/projects/bespoke-funds-dashboard/', '/about/']) {
+    for (const path of ['/', '/projects/', '/projects/permissions-explorer/', '/projects/bespoke-funds-dashboard/', '/demo/funds-dashboard/', '/about/']) {
       await page.goto(base + path);
       if (await page.evaluate(() => document.documentElement.scrollWidth > innerWidth)) fail(`Horizontal overflow at ${w}px on ${path}`);
     }

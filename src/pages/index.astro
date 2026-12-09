@@ -32,7 +32,8 @@ const pad = (n: number) => String(n).padStart(2, '0');
             <ul class="tags" aria-label="Technologies">{p.tech.map((t) => <li>{t}</li>)}</ul>
             <div class="actions">
               {p.live && <a class="btn btn-primary" href={p.live}>{p.status === 'Restricted access' ? 'Open interface' : 'Open application'} ↗</a>}
-              <a class:list={['btn', { 'btn-primary': !p.live }]} href={`/projects/${p.slug}/`}>Case study</a>
+              {p.demo && <a class="btn btn-primary" href={p.demo}>Interactive mockup ↗</a>}
+              <a class:list={['btn', { 'btn-primary': !p.live && !p.demo }]} href={`/projects/${p.slug}/`}>Case study</a>
             </div>
             {p.sections && (
               <ul class="modules" aria-label="Modules">

@@ -24,6 +24,7 @@ const steps = p.architecture.split('→').map((s: string) => s.trim());
     </dl>
     <div class="actions">
       {p.live && <a class="btn btn-primary" href={p.live}>{restricted ? 'Open interface' : 'Open application'} ↗</a>}
+      {p.demo && <a class="btn btn-primary" href={p.demo}>Open the interactive mockup ↗</a>}
       {p.source && <a class="btn" href={p.source}>{p.kind === 'application' ? 'Public source' : 'View on GitHub'} ↗</a>}
       {p.related?.map((r) => <a class="btn btn-ghost" href={r.url}>{r.label} ↗</a>)}
     </div>

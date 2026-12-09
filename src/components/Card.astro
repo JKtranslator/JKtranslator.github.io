@@ -15,6 +15,7 @@ const restricted = ['Restricted access', 'Internal tool'].includes(p.status);
     <ul class="tags" aria-label="Technologies">{p.tech.map((t: string) => <li>{t}</li>)}</ul>
     <div class="card-links">
       {p.live && <a class="link-strong" href={p.live}>{restricted ? 'Open interface' : 'Open app'} ↗</a>}
+      {p.demo && <a class="link-strong" href={p.demo}>Interactive mockup ↗</a>}
       <a href={`/projects/${p.slug}/`}>Case study</a>
       {p.source && <a href={p.source}>Source</a>}
     </div>

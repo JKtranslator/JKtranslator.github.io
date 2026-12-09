@@ -3,7 +3,7 @@
 const { project: p, eager = false, label = true } = Astro.props;
 ---
 <figure class:list={['shot', p.image ? `shot-${p.imageKind}` : 'shot-tile']}>
-  <div class="shot-bar" aria-hidden="true"><i></i><i></i><i></i><span>{p.live ? new URL(p.live).host + new URL(p.live).pathname : p.kind === 'application' ? 'internal · access restricted' : 'github.com'}</span></div>
+  <div class="shot-bar" aria-hidden="true"><i></i><i></i><i></i><span>{p.live ? new URL(p.live).host + new URL(p.live).pathname : p.demo ? 'interactive mockup · sample data' : p.kind === 'application' ? 'internal · access restricted' : 'github.com'}</span></div>
   {p.image ? (
     <img src={p.image} alt={p.imageAlt} width="1440" height="900" loading={eager ? 'eager' : 'lazy'} decoding="async" />
   ) : (

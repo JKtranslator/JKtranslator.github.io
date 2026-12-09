@@ -127,6 +127,7 @@ html[data-theme='dark'] .theme-toggle .sun { display: none; }
 
 /* Gallery (case study) */
 .gallery-item { margin: 0 0 22px; display: grid; gap: 12px; }
+.gallery-item .shot img { aspect-ratio: auto; object-fit: contain; }
 .gallery-item p { font-size: 15px !important; }
 .gallery-item strong { color: var(--text); }
 
