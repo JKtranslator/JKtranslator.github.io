@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 900" role="img" aria-labelledby="t d">
+  <title id="t">Funds map (illustrative)</title>
+  <desc id="d">Illustrative diagram, not a screenshot. Chains flow into venues and then into assets.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0a0f1e"/><stop offset="1" stop-color="#141b36"/></linearGradient>
+    <style>
+      .m{font:500 22px 'JetBrains Mono',ui-monospace,monospace;letter-spacing:.08em;fill:#9aa3bf}
+      .h{font:700 40px 'Sora','Segoe UI',sans-serif;fill:#eef1fa;letter-spacing:-.02em}
+      .b{font:500 26px 'Sora','Segoe UI',sans-serif;fill:#dfe3f0}
+      .s{font:400 21px 'JetBrains Mono',ui-monospace,monospace;fill:#9aa3bf}
+      .box{fill:#111831;stroke:#2a3558;stroke-width:2}
+      .hot{fill:#2a1d26;stroke:#ff8463;stroke-width:2.5}
+      .ln{stroke:#3a4670;stroke-width:2.5;fill:none}
+    </style>
+  </defs>
+  <rect width="1440" height="900" fill="url(#bg)"/>
+  <text x="96" y="120" class="m">FUNDS MAP · ILLUSTRATIVE DIAGRAM</text>
+  <text x="96" y="190" class="h">One treasury, from chain to venue to asset</text>
+  <path d="M436 355 C493 355 493 315 550 315" class="ln"/>
+  <path d="M436 355 C493 355 493 705 550 705" class="ln"/>
+  <path d="M436 505 C493 505 493 445 550 445" class="ln"/>
+  <path d="M436 505 C493 505 493 575 550 575" class="ln"/>
+  <path d="M436 655 C493 655 493 705 550 705" class="ln"/>
+  <path d="M890 315 C947 315 947 505 1004 505" class="ln"/>
+  <path d="M890 445 C947 445 947 355 1004 355" class="ln"/>
+  <path d="M890 575 C947 575 947 655 1004 655" class="ln"/>
+  <path d="M890 705 C947 705 947 355 1004 355" class="ln"/>
+  <path d="M890 705 C947 705 947 505 1004 505" class="ln"/>
+  <text x="96" y="245" class="m">01 · CHAIN</text>
+  <rect x="96" y="310" width="340" height="90" rx="14" class="box"/>
+  <text x="126" y="365" class="b">Chain A</text>
+  <rect x="96" y="460" width="340" height="90" rx="14" class="box"/>
+  <text x="126" y="515" class="b">Chain B</text>
+  <rect x="96" y="610" width="340" height="90" rx="14" class="box"/>
+  <text x="126" y="665" class="b">Chain C</text>
+  <text x="550" y="245" class="m">02 · VENUE</text>
+  <rect x="550" y="270" width="340" height="90" rx="14" class="hot"/>
+  <text x="580" y="325" class="b">Staking</text>
+  <rect x="550" y="400" width="340" height="90" rx="14" class="hot"/>
+  <text x="580" y="455" class="b">Lending vaults</text>
+  <rect x="550" y="530" width="340" height="90" rx="14" class="hot"/>
+  <text x="580" y="585" class="b">Tokenised funds</text>
+  <rect x="550" y="660" width="340" height="90" rx="14" class="hot"/>
+  <text x="580" y="715" class="b">Wallets</text>
+  <text x="1004" y="245" class="m">03 · ASSET</text>
+  <rect x="1004" y="310" width="340" height="90" rx="14" class="box"/>
+  <text x="1034" y="365" class="b">Stablecoins</text>
+  <rect x="1004" y="460" width="340" height="90" rx="14" class="box"/>
+  <text x="1034" y="515" class="b">Native token</text>
+  <rect x="1004" y="610" width="340" height="90" rx="14" class="box"/>
+  <text x="1034" y="665" class="b">Treasury bills</text>
+  <text x="96" y="840" class="s">Illustrative only. No real positions, permissions or orders are shown.</text>
+</svg>

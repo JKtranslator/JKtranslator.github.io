@@ -1,0 +1,22 @@
+{
+  "checked_at": "2026-12-09T17:10:08.476Z",
+  "note": "Public repository metadata only. Candidate URLs and README presence require editorial review.",
+  "repositories": [
+    {
+      "name": "JKtranslator.github.io",
+      "repository": "https://github.com/JKtranslator/JKtranslator.github.io",
+      "fork": false,
+      "archived": false,
+      "updated_at": "2026-12-09T17:07:37Z",
+      "homepage": null,
+      "github_reports_pages": true,
+      "pages_candidate": "https://jktranslator.github.io/JKtranslator.github.io/",
+      "pages_http_status": 200,
+      "readme_present": true,
+      "readme_path": "README.md",
+      "readme_mentions_pages": true,
+      "curated": false,
+      "review_status": "pending"
+    }
+  ]
+}

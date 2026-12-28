@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 900" role="img" aria-labelledby="t d">
+  <title id="t">Permissions explorer (illustrative)</title>
+  <desc id="d">Illustrative diagram, not a screenshot. A Safe and its role, the actions it may take, and the conditions in plain words.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0a0f1e"/><stop offset="1" stop-color="#141b36"/></linearGradient>
+    <style>
+      .m{font:500 22px 'JetBrains Mono',ui-monospace,monospace;letter-spacing:.08em;fill:#9aa3bf}
+      .h{font:700 40px 'Sora','Segoe UI',sans-serif;fill:#eef1fa;letter-spacing:-.02em}
+      .b{font:500 26px 'Sora','Segoe UI',sans-serif;fill:#dfe3f0}
+      .s{font:400 21px 'JetBrains Mono',ui-monospace,monospace;fill:#9aa3bf}
+      .box{fill:#111831;stroke:#2a3558;stroke-width:2}
+      .hot{fill:#2a1d26;stroke:#ff8463;stroke-width:2.5}
+      .ln{stroke:#3a4670;stroke-width:2.5;fill:none}
+    </style>
+  </defs>
+  <rect width="1440" height="900" fill="url(#bg)"/>
+  <text x="96" y="120" class="m">PERMISSIONS EXPLORER · ILLUSTRATIVE DIAGRAM</text>
+  <text x="96" y="190" class="h">What a role can do, in plain words</text>
+  <rect x="96" y="420" width="300" height="150" rx="14" class="hot"/>
+  <text x="130" y="480" class="b">Treasury Safe</text>
+  <text x="130" y="525" class="s">role: MANAGER</text>
+  <path d="M396 495 C468 495 468 320 540 320" class="ln"/>
+  <rect x="540" y="270" width="360" height="100" rx="14" class="box"/>
+  <text x="570" y="312" class="b">Lending</text>
+  <text x="570" y="347" class="s">deposit · withdraw</text>
+  <path d="M396 495 C468 495 468 445 540 445" class="ln"/>
+  <rect x="540" y="395" width="360" height="100" rx="14" class="box"/>
+  <text x="570" y="437" class="b">Staking</text>
+  <text x="570" y="472" class="s">stake · unstake</text>
+  <path d="M396 495 C468 495 468 570 540 570" class="ln"/>
+  <rect x="540" y="520" width="360" height="100" rx="14" class="box"/>
+  <text x="570" y="562" class="b">Swaps</text>
+  <text x="570" y="597" class="s">approve · order</text>
+  <path d="M396 495 C468 495 468 695 540 695" class="ln"/>
+  <rect x="540" y="645" width="360" height="100" rx="14" class="box"/>
+  <text x="570" y="687" class="b">Rewards</text>
+  <text x="570" y="722" class="s">claim</text>
+  <rect x="980" y="270" width="364" height="475" rx="14" class="box"/>
+  <text x="1010" y="325" class="m">IN PLAIN WORDS</text>
+  <text x="1010" y="390" class="b">deposit</text>
+  <text x="1010" y="430" class="s">Lets the Safe supply</text>
+  <text x="1010" y="460" class="s">a permitted asset.</text>
+  <text x="1010" y="530" class="b">Conditions</text>
+  <circle cx="1020" cy="567" r="8" fill="#ff8463"/>
+  <text x="1040" y="574" class="s">receiver is the Safe</text>
+  <circle cx="1020" cy="612" r="8" fill="#e7c27a"/>
+  <text x="1040" y="619" class="s">listed assets only</text>
+  <circle cx="1020" cy="657" r="8" fill="#ff8463"/>
+  <text x="1040" y="664" class="s">no delegatecall</text>
+  <text x="96" y="840" class="s">Illustrative only. No real positions, permissions or orders are shown.</text>
+</svg>

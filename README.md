@@ -1,0 +1,19 @@
+# Thiago Freitas — professional portfolio
+
+Static Astro website for GitHub Pages. The portfolio itself has no backend. The applications it describes are private and are not linked.
+
+## Develop and deploy
+
+Use Node 22 or newer: `npm ci`, `npm run dev`, and `npm run build`. GitHub Actions builds `dist/` and deploys to the user Pages site on pushes to `main`. Configure Pages to use GitHub Actions in repository settings.
+
+## Content and discovery
+
+`src/data/projects.json` is the authoritative, manually curated catalogue. Entries define slug, name, eyebrow, description, categories, tech, status, public links, featured flag, and case-study fields, plus `kind` (`application` or `contribution`, which decides the group it is listed under), `short` (carousel thumbnail label), optional `image`, `imageKind` (`screenshot` or `diagram`, shown as a caption) and `imageAlt`, and optional `related` links ({label, url}). Featured entries appear in the homepage carousel, in array order. Array order controls display order. To add or approve a project, inspect `src/data/discovered.json`, verify the public repository, ownership, application, source and claims, then add a complete entry to `projects.json`. Do not copy unverified descriptions. Set `featured` to false for catalogue-only entries. Remove an entry to hide it; for an archived public project retain it only when useful and set its status to `Archived project`.
+
+`npm run discover` queries only public owner repositories, deduplicates by full name, records fork/archive/update metadata, checks the public README endpoint, and probes the conventional Pages URL. A 200 response is only a candidate, not proof of a Pages deployment; manually verify it and check custom domains. The scheduled/manual discovery workflow writes only `discovered.json`; it never edits curated text or renders pending projects. `npm run check-links` validates curated links. GitHub API rate limits or transient network failures can require retrying. Metadata timestamps change on each run.
+
+Edit `src/pages/index.astro` and `src/pages/about.astro` for professional information. Case studies are generated from the catalogue. The design is in `src/styles/global.css`: the Coral palette (deep navy / warm cream, coral accent; Sora headings, Inter body, JetBrains Mono labels) with a light and a dark theme. Colours are CSS variables at the top of the file. The social image and favicon are in `public/`. Private applications use labelled diagrams (`public/previews/<slug>.svg`, 1440×900), never screenshots. Internal tools use mockups labelled as sample data. The Treasury Operations Dashboard has an interactive mockup in `public/demo/funds-dashboard/` (its own HTML, CSS and JS, written for this site after the internal dashboard's sections; sample figures for a fictional fund are in `app.js`, never real client data or private source). A project's `demo` field links it. `node scripts/capture-demo.mjs http://localhost:4329` (with `npx astro preview --port 4329` running) recaptures its screens into `public/previews/treasury-*.jpg`; a project's `gallery` field ({src, title, caption, alt}) adds them to its case study. Never present a mockup as a screenshot or as real results. `npm run preview` then `node scripts/browser-check.mjs` tests the carousel, theme, filters and phone widths. Rebuild and verify responsive layout and links after changes.
+
+## Confidentiality
+
+Never name a client, and never link to a private repository or to a page served from one. Never add private repository names, credentials, internal infrastructure, wallet inventories, or operational data. Do not copy private source into this public repository. Do not change existing projects or repository visibility. Claims and individual contributions need public evidence or explicit authorization; label limitations and preserve attribution to teams.

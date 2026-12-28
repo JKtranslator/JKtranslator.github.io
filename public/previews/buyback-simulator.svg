@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 900" role="img" aria-labelledby="t d">
+  <title id="t">Buyback simulator (illustrative)</title>
+  <desc id="d">Illustrative diagram, not a screenshot. Order-book depth, and deployment time at three participation rates.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0a0f1e"/><stop offset="1" stop-color="#141b36"/></linearGradient>
+    <style>
+      .m{font:500 22px 'JetBrains Mono',ui-monospace,monospace;letter-spacing:.08em;fill:#9aa3bf}
+      .h{font:700 40px 'Sora','Segoe UI',sans-serif;fill:#eef1fa;letter-spacing:-.02em}
+      .b{font:500 26px 'Sora','Segoe UI',sans-serif;fill:#dfe3f0}
+      .s{font:400 21px 'JetBrains Mono',ui-monospace,monospace;fill:#9aa3bf}
+      .box{fill:#111831;stroke:#2a3558;stroke-width:2}
+      .hot{fill:#2a1d26;stroke:#ff8463;stroke-width:2.5}
+      .ln{stroke:#3a4670;stroke-width:2.5;fill:none}
+    </style>
+  </defs>
+  <rect width="1440" height="900" fill="url(#bg)"/>
+  <text x="96" y="120" class="m">BUYBACK SIMULATOR · ILLUSTRATIVE DIAGRAM</text>
+  <text x="96" y="190" class="h">Price impact against time to deploy</text>
+  <rect x="96" y="250" width="600" height="500" rx="14" class="box"/>
+  <text x="130" y="305" class="m">ORDER-BOOK DEPTH</text>
+  <rect x="135" y="650" width="50" height="40" rx="5" fill="#ff8463"/>
+  <rect x="201" y="625" width="50" height="65" rx="5" fill="#ff8463"/>
+  <rect x="267" y="595" width="50" height="95" rx="5" fill="#ff8463"/>
+  <rect x="333" y="560" width="50" height="130" rx="5" fill="#2f3c68"/>
+  <rect x="399" y="520" width="50" height="170" rx="5" fill="#2f3c68"/>
+  <rect x="465" y="475" width="50" height="215" rx="5" fill="#2f3c68"/>
+  <rect x="531" y="425" width="50" height="265" rx="5" fill="#2f3c68"/>
+  <rect x="597" y="370" width="50" height="320" rx="5" fill="#2f3c68"/>
+  <text x="135" y="728" class="s">price impact →</text>
+  <rect x="744" y="250" width="600" height="500" rx="14" class="hot"/>
+  <text x="778" y="305" class="m">TIME TO DEPLOY</text>
+  <text x="778" y="375" class="b">Low participation</text>
+  <rect x="778" y="395" width="500" height="34" rx="6" fill="#e7c27a" opacity=".85"/>
+  <text x="778" y="500" class="b">Medium</text>
+  <rect x="778" y="520" width="290" height="34" rx="6" fill="#e7c27a" opacity=".85"/>
+  <text x="778" y="625" class="b">High</text>
+  <rect x="778" y="645" width="150" height="34" rx="6" fill="#e7c27a" opacity=".85"/>
+  <text x="96" y="840" class="s">Illustrative only. No real positions, permissions or orders are shown.</text>
+</svg>

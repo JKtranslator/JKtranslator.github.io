@@ -1,0 +1,3 @@
+# Agent guidance
+
+Read README.md before changing this site. This is a public static portfolio. Preserve curated project descriptions, attribution, ordering and access labels during automated discovery. Never publish private repository names, secrets, infrastructure, wallet inventories or operational data. Do not edit other repositories as part of routine maintenance. Verify claims against public evidence; never invent metrics, credentials, screenshots or authorship. Keep pending discovery separate from public editorial content. Run `npm run build` and `npm run check-links` after relevant changes and verify responsive and keyboard behavior when possible.

@@ -1,0 +1,80 @@
+---
+import Base from '../../layouts/Base.astro';
+import Shot from '../../components/Shot.astro';
+import projects from '../../data/projects.json';
+export function getStaticPaths() {
+  return projects.map((project) => ({ params: { slug: project.slug }, props: { project } }));
+}
+const { project: p } = Astro.props;
+const i = projects.findIndex((x) => x.slug === p.slug);
+const next = projects[(i + 1) % projects.length];
+const restricted = ['Restricted access', 'Internal tool'].includes(p.status);
+const steps = p.architecture.split('→').map((s: string) => s.trim());
+---
+<Base title={`${p.name} | Thiago Freitas`} description={p.description} image={p.imageKind === 'screenshot' ? p.image : undefined}>
+  <section class="shell case-head">
+    <a class="back" href="/projects/">← All projects</a>
+    <p class="eyebrow">{p.eyebrow}</p>
+    <h1>{p.name}</h1>
+    <p class="lede">{p.description}</p>
+    <dl class="case-meta">
+      <div><dt>Availability</dt><dd><span class:list={['pill', { 'pill-lock': restricted }]}>{p.status}</span></dd></div>
+      <div><dt>Stack</dt><dd>{p.tech.join(' · ')}</dd></div>
+      <div><dt>Capabilities</dt><dd>{p.categories.join(' · ')}</dd></div>
+    </dl>
+    <div class="actions">
+      {p.live && <a class="btn btn-primary" href={p.live}>{restricted ? 'Open interface' : 'Open application'} ↗</a>}
+      {p.demo && <a class="btn btn-primary" href={p.demo}>Open the interactive mockup ↗</a>}
+      {p.source && <a class="btn" href={p.source}>{p.kind === 'application' ? 'Public source' : 'View on GitHub'} ↗</a>}
+      {p.related?.map((r) => <a class="btn btn-ghost" href={r.url}>{r.label} ↗</a>)}
+    </div>
+  </section>
+
+  {p.image && <div class="shell case-shot"><Shot project={p} eager /></div>}
+
+  <div class="shell case-layout">
+    <nav class="case-toc" aria-label="On this page">
+      <a href="#purpose">Purpose</a>
+      {p.gallery && <a href="#delivers">What it delivers</a>}
+      {p.sections && <a href="#inside">What's inside</a>}
+      <a href="#architecture">Architecture</a>
+      <a href="#data">Data sources</a>
+      <a href="#controls">Controls</a>
+      <a href="#value">Value</a>
+      <a href="#contribution">Contribution</a>
+    </nav>
+    <div class="case-content">
+      <section id="purpose"><h2>Purpose</h2><p>{p.problem}</p><p>{p.purpose}</p></section>
+      {p.gallery && (
+        <section id="delivers">
+          <h2>What it delivers</h2>
+          {p.gallery.map((g: { src: string; title: string; caption: string; alt: string }) => (
+            <figure class="gallery-item">
+              <div class="shot"><div class="shot-bar" aria-hidden="true"><i></i><i></i><i></i><span>{g.title}</span></div><img src={g.src} alt={g.alt} width="1440" height="900" loading="lazy" decoding="async" /><figcaption>Illustrative mockup · sample data</figcaption></div>
+              <p><strong>{g.title}.</strong> {g.caption}</p>
+            </figure>
+          ))}
+        </section>
+      )}
+      {p.sections && (
+        <section id="inside">
+          <h2>What's inside</h2>
+          <ol class="modules-grid">{p.sections.map((m: { title: string; text: string }, k: number) => <li><span>{String(k + 1).padStart(2, '0')}</span><h3>{m.title}</h3><p>{m.text}</p></li>)}</ol>
+        </section>
+      )}
+      <section id="architecture">
+        <h2>Architecture</h2>
+        <ol class="flow">{steps.map((s: string, k: number) => <li><span>{String(k + 1).padStart(2, '0')}</span>{s}</li>)}</ol>
+        <p>{p.method}</p>
+      </section>
+      <section id="data"><h2>Data sources</h2><p>{p.data}</p></section>
+      <section id="controls"><h2>Controls</h2><p>{p.controls}</p></section>
+      <section id="value"><h2>Value</h2><p>{p.value}</p></section>
+      <section id="contribution">
+        <h2>Contribution</h2><p>{p.contribution}</p>
+        <aside class="note"><strong>Availability &amp; context</strong><p>{p.note}</p></aside>
+      </section>
+      <a class="next" href={`/projects/${next.slug}/`}><small>Next project</small><span>{next.name} →</span></a>
+    </div>
+  </div>
+</Base>

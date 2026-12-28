@@ -1,0 +1,23 @@
+---
+import Shot from './Shot.astro';
+const { project: p } = Astro.props;
+const restricted = ['Restricted access', 'Internal tool'].includes(p.status);
+---
+<article class="card">
+  <a class="card-media" href={`/projects/${p.slug}/`} tabindex="-1" aria-hidden="true"><Shot project={p} label={false} /></a>
+  <div class="card-body">
+    <div class="card-meta">
+      <span class="eyebrow">{p.eyebrow}</span>
+      <span class:list={['pill', { 'pill-lock': restricted }]}>{p.status}</span>
+    </div>
+    <h3><a href={`/projects/${p.slug}/`}>{p.name}</a></h3>
+    <p>{p.description}</p>
+    <ul class="tags" aria-label="Technologies">{p.tech.map((t: string) => <li>{t}</li>)}</ul>
+    <div class="card-links">
+      {p.live && <a class="link-strong" href={p.live}>{restricted ? 'Open interface' : 'Open app'} ↗</a>}
+      {p.demo && <a class="link-strong" href={p.demo}>Interactive mockup ↗</a>}
+      <a href={`/projects/${p.slug}/`}>Case study</a>
+      {p.source && <a href={p.source}>Source</a>}
+    </div>
+  </div>
+</article>
